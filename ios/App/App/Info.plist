@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- ── Capacitor build variable ─────────────────────────────────────── -->
+	<key>CAPACITOR_DEBUG</key>
+	<string>$(CAPACITOR_DEBUG)</string>
+
+	<!-- ── Bundle identity ───────────────────────────────────────────────── -->
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleDisplayName</key>
+	<string>Specuflux</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(MARKETING_VERSION)</string>
+	<key>CFBundleVersion</key>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
+
+	<!-- ── Required device capabilities ─────────────────────────────────── -->
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<key>UIRequiredDeviceCapabilities</key>
+	<array>
+		<string>armv7</string>
+	</array>
+
+	<!-- ── Orientation: portrait only (mobile-first app) ────────────────── -->
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+	</array>
+	<key>UISupportedInterfaceOrientations~ipad</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationPortraitUpsideDown</string>
+	</array>
+
+	<!-- ── Status bar ────────────────────────────────────────────────────── -->
+	<key>UIViewControllerBasedStatusBarAppearance</key>
+	<true/>
+	<key>UIStatusBarStyle</key>
+	<string>UIStatusBarStyleLightContent</string>
+
+	<!-- ── Launch screen ─────────────────────────────────────────────────── -->
+	<key>UILaunchStoryboardName</key>
+	<string>LaunchScreen</string>
+	<key>UIMainStoryboardFile</key>
+	<string>Main</string>
+
+	<!-- ── App Transport Security ─────────────────────────────────────────
+	     Allows Capacitor's local server + Unsplash image loads.
+	     In production remove NSAllowsArbitraryLoads and keep only
+	     the specific domain exceptions.
+	──────────────────────────────────────────────────────────────────────── -->
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsArbitraryLoads</key>
+		<true/>
+		<key>NSExceptionDomains</key>
+		<dict>
+			<key>localhost</key>
+			<dict>
+				<key>NSExceptionAllowsInsecureHTTPLoads</key>
+				<true/>
+			</dict>
+			<key>images.unsplash.com</key>
+			<dict>
+				<key>NSExceptionAllowsInsecureHTTPLoads</key>
+				<false/>
+				<key>NSIncludesSubdomains</key>
+				<true/>
+			</dict>
+		</dict>
+	</dict>
+
+	<!-- ════════════════════════════════════════════════════════════════════
+	     PRIVACY PERMISSION STRINGS
+	     iOS requires a human-readable usage description for every permission.
+	     These strings appear in the system permission dialog shown to the user.
+	     Keep them honest and specific — App Review will reject vague strings.
+	════════════════════════════════════════════════════════════════════════ -->
+
+	<!-- ── Camera ─────────────────────────────────────────────────────────
+	     Used by: QRScanner (scan booth QR codes) + ProjectDetail (capture photo)
+	──────────────────────────────────────────────────────────────────────── -->
+	<key>NSCameraUsageDescription</key>
+	<string>Specuflux uses your camera to scan booth QR codes at the GBC YES Show and to let you capture photos of student work.</string>
+
+	<!-- ── Photo Library (save / pick) ────────────────────────────────────
+	     Not currently used, but required if we ever offer "save to camera roll".
+	──────────────────────────────────────────────────────────────────────── -->
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Specuflux may save photos you take at booths to your camera roll so you can keep a record of the work you discovered.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Specuflux can save photos of student projects to your camera roll.</string>
+
+	<!-- ── Location (when in use) ─────────────────────────────────────────
+	     Used by: MapView (show nearby booths), onboarding flow
+	──────────────────────────────────────────────────────────────────────── -->
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Specuflux uses your location to show you nearby booths on the show floor and help you navigate to projects you haven't visited yet.</string>
+
+	<!-- ── Contacts ────────────────────────────────────────────────────────
+	     Used by: NFC contact share / social exchange modal
+	──────────────────────────────────────────────────────────────────────── -->
+	<key>NSContactsUsageDescription</key>
+	<string>Specuflux lets you share your social handle and contact info with people you meet at the show using a tap-to-connect gesture.</string>
+
+	<!-- ── Bluetooth (used by NFC companion flow, optional) ───────────────
+	     Core Bluetooth is needed if we use peer-to-peer data transfer.
+	──────────────────────────────────────────────────────────────────────── -->
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>Specuflux uses Bluetooth to enable device-to-device contact sharing with people you meet at the event.</string>
+	<key>NSBluetoothPeripheralUsageDescription</key>
+	<string>Specuflux uses Bluetooth to share your contact details with nearby phones at the GBC YES Show.</string>
+
+	<!-- ── Face ID / Local Authentication (future — for artifact unlock) ──
+	     Include now so it doesn't cause a crash if called.
+	──────────────────────────────────────────────────────────────────────── -->
+	<key>NSFaceIDUsageDescription</key>
+	<string>Specuflux may use Face ID to authenticate you when accessing your exclusive Speculum artifact allowlist.</string>
+
+	<!-- ── Microphone (required by some camera APIs even if not recording) ─ -->
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Specuflux requests microphone access as part of the camera system. No audio is recorded or stored.</string>
+
+	<!-- ════════════════════════════════════════════════════════════════════
+	     BACKGROUND MODES
+	     None required for this MVP.
+	════════════════════════════════════════════════════════════════════════ -->
+
+	<!-- ── URL Scheme (deep links — e.g. specuflux://project/gd-01) ───────── -->
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>com.speculum.specuflux</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>specuflux</string>
+			</array>
+		</dict>
+	</array>
+
+	<!-- ── Queried URL Schemes (for social sharing outbound links) ────────── -->
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+		<string>instagram</string>
+		<string>tiktok</string>
+		<string>twitter</string>
+	</array>
+
+</dict>
+</plist>
