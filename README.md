@@ -1,11 +1,8 @@
+# Speculum
+Landing page for the Speculum Universe.
 
-  # Interactive Tracking App Design
+This is the mobile application codebase for Speculum, an interactive tracking app. Original design available at [Figma](https://www.figma.com/design/FN9Et6IRmcHLsLurut2d7V/Interactive-Tracking-App-Design).
 
-  This is a code bundle for Interactive Tracking App Design. The original project is available at https://www.figma.com/design/FN9Et6IRmcHLsLurut2d7V/Interactive-Tracking-App-Design.
-
-  ## Running the code
-
-  Run `npm i` to install the dependencies.
-
-  Run `npm run dev` to start the development server.
-  
+## Running the code
+1. Run `npm i` to install the dependencies.
+2. Run `npm run dev` to start the development server.
